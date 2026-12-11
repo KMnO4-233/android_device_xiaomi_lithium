@@ -1,0 +1,10 @@
+# HareKernel-Lithium: SELinux enforcing fixes for camera / flashlight
+# The legacy camera HAL controls the torch LED through sysfs and opens the
+# camera device node directly. Keep SELinux in enforcing mode and grant only
+# the minimum permissions required by these HAL paths.
+
+# Flashlight (torch) LED control from camera HAL
+allow hal_camera_default sysfs_leds:file { getattr open read write };
+
+# Camera device node access required by QCamera2 HAL on MSM8996
+allow hal_camera_default camera_device:chr_file { getattr open read write ioctl };
